@@ -1,9 +1,20 @@
-# ESP32-S3 N16R8 (16MB Flash) partition table
+# ESP32-S3 N16R8 (16MB Flash) partition table with OTA support
 #
-# partitions_singleapp.csv gives factory only 1MB, which is not enough once
-# ESP-DL models are linked in. Bump it to 4MB and keep the rest for future use.
+# Layout:
+#   0x0000-0x9000     bootloader + partition table
+#   0x9000-0xF000     nvs        24KB  (WiFi config, OTA flags)
+#   0xF000-0x11000    otadata     8KB  (which slot to boot)
+#   0x11000-0x12000   phy_init    4KB
+#   0x20000-0x620000  ota_0       6MB
+#   0x620000-0xC20000 ota_1       6MB
+#   0xC20000-0x1000000          ~3.9MB free for future data partitions
 #
-# Name,     Type, SubType,  Offset,   Size,      Flags
-nvs,        data, nvs,      0x9000,   0x6000,
-phy_init,   data, phy,      0xf000,   0x1000,
-factory,    app,  factory,  0x10000,  0x400000,
+# Firmware is ~2.9MB today; the WiFi+HTTP stack adds ~1.2MB, so 6MB per slot
+# leaves >40% headroom.
+#
+# Name,     Type, SubType,  Offset,    Size,      Flags
+nvs,        data, nvs,      0x9000,    0x6000,
+otadata,    data, ota,      0xf000,    0x2000,
+phy_init,   data, phy,      0x11000,   0x1000,
+ota_0,      app,  ota_0,    0x20000,   0x600000,
+ota_1,      app,  ota_1,    0x620000,  0x600000,
