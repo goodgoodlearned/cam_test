@@ -1,0 +1,56 @@
+# ============================================================================
+#  Project default configuration
+#
+#  sdkconfig is NOT versioned: menuconfig rewrites it entirely on every save.
+#  Everything that must survive is pinned here. Delete sdkconfig and rebuild
+#  to regenerate it from this file.
+#
+#  NOTE: keep this file ASCII-only. Windows kconfgen reads it with the system
+#  locale codec (GBK on zh-CN), so non-ASCII comments crash the configure step.
+# ============================================================================
+
+# ---------------------------------------------------------------------------
+# Target
+# ---------------------------------------------------------------------------
+CONFIG_IDF_TARGET="esp32s3"
+
+# ---------------------------------------------------------------------------
+# Flash -- N16R8 is 16MB Quad SPI flash (do NOT use OPI mode)
+# ---------------------------------------------------------------------------
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+
+# ---------------------------------------------------------------------------
+# Partition table
+# ---------------------------------------------------------------------------
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# ---------------------------------------------------------------------------
+# PSRAM -- 8MB Octal @ 80MHz, must match the hardware or allocation fails
+# ---------------------------------------------------------------------------
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_USE_MALLOC=y
+
+# ---------------------------------------------------------------------------
+# CPU / Cache
+#   I-Cache 32KB: ESP-DL conv kernels have poor instruction locality
+#   D-Cache 64KB: hardware max on S3, matters for PSRAM-heavy workloads
+# ---------------------------------------------------------------------------
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_ESP32S3_INSTRUCTION_CACHE_32KB=y
+CONFIG_ESP32S3_DATA_CACHE_64KB=y
+
+# ---------------------------------------------------------------------------
+# Performance / realtime
+# ---------------------------------------------------------------------------
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+CONFIG_FREERTOS_HZ=1000
+
+# ---------------------------------------------------------------------------
+# Logging
+# ---------------------------------------------------------------------------
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y

@@ -1,0 +1,14 @@
+* text=auto
+
+# 源码统一用 LF，避免 Windows 下每次 add 都刷 CRLF 警告
+*.c     text eol=lf
+*.h     text eol=lf
+*.cpp   text eol=lf
+*.hpp   text eol=lf
+*.md    text eol=lf
+*.txt   text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.csv   text eol=lf
+*.json  text eol=lf
+CMakeLists.txt text eol=lf

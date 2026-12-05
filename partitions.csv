@@ -1,0 +1,9 @@
+# ESP32-S3 N16R8 (16MB Flash) partition table
+#
+# partitions_singleapp.csv gives factory only 1MB, which is not enough once
+# ESP-DL models are linked in. Bump it to 4MB and keep the rest for future use.
+#
+# Name,     Type, SubType,  Offset,   Size,      Flags
+nvs,        data, nvs,      0x9000,   0x6000,
+phy_init,   data, phy,      0xf000,   0x1000,
+factory,    app,  factory,  0x10000,  0x400000,
